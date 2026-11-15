@@ -81,3 +81,11 @@ test('chartBlock round-trips, and a proposed chart may only draw the writer\'s n
   assert.deepEqual(chartValuesNotInText(chart, 'We had 10 in 2024, 14 in 2025 and 9 now.'), []);
   assert.deepEqual(chartValuesNotInText(chart, 'We had 10, then 1,400.'), [14, 9]);
 });
+
+test("bip-kit's line format draws the same chart", () => {
+  const parsed = parseChartBlock('kind: line\ntitle: Weekly signups\nylabel: signups\nseries Organic: Jan=12, Feb=30\nseries Paid: Jan=4, Feb=9');
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.chart.unit, 'signups');
+  assert.deepEqual(parsed.chart.series[1], { name: 'Paid', points: [['Jan', 4], ['Feb', 9]] });
+  assert.equal(parseChartBlock('title: t\nseries A: Jan=x').ok, false);
+});

@@ -9,7 +9,8 @@
  *     { "kind": "bar", "title": "…", "unit": "CHF", "source": "…",
  *       "series": [{ "name": "Sales", "points": [["2024", 10], ["2025", 14]] }] }
  *
- *   CSV — optional `key: value` lines, then a header row and data rows:
+ *   CSV — optional `key: value` lines, then a header row and data rows
+ *   (bip-kit's `series Name: Jan=12, Feb=30` lines are read too):
  *     title: Members by year
  *     kind: line
  *     year,Members
@@ -151,15 +152,37 @@ function splitCsvLine(line) {
 function parseCsv(text) {
     const meta = {};
     const rows = [];
+    const lineSeries = [];
     for (const line of text.split(/\r?\n/)) {
         if (!line.trim())
             continue;
-        const kv = rows.length === 0 ? line.match(/^\s*(title|kind|unit|source)\s*:\s*(.*)$/i) : null;
+        // bip-kit's line format, so a block written for its reader still draws:
+        //   series Organic: Jan=12, Feb=30
+        const named = rows.length === 0 ? line.match(/^\s*series\s+(.+?)\s*:\s*(.+)$/i) : null;
+        if (named) {
+            const points = [];
+            for (const pair of named[2].split(",")) {
+                const m = pair.trim().match(/^(.+?)\s*=\s*(.*)$/);
+                const value = m ? toNumber(m[2]) : undefined;
+                if (!m || value === undefined)
+                    return fail(`“${pair.trim()}” in “${named[1]}” is not label=number.`);
+                points.push([m[1].slice(0, CHART_LIMITS.label), value]);
+            }
+            lineSeries.push({ name: named[1].slice(0, CHART_LIMITS.label), points });
+            continue;
+        }
+        const kv = rows.length === 0 ? line.match(/^\s*(title|kind|unit|ylabel|source)\s*:\s*(.*)$/i) : null;
         if (kv) {
-            meta[kv[1].toLowerCase()] = kv[2];
+            const key = kv[1].toLowerCase();
+            meta[key === "ylabel" ? "unit" : key] = kv[2];
             continue;
         }
         rows.push(splitCsvLine(line));
+    }
+    if (lineSeries.length > 0) {
+        if (rows.length > 0)
+            return fail("Use either series lines or a table, not both.");
+        return finish(kindOf(meta.kind ?? "bar"), meta, lineSeries);
     }
     const [header, ...data] = rows;
     if (!header || header.length < 2 || data.length === 0)

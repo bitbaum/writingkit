@@ -9,7 +9,8 @@
  *     { "kind": "bar", "title": "…", "unit": "CHF", "source": "…",
  *       "series": [{ "name": "Sales", "points": [["2024", 10], ["2025", 14]] }] }
  *
- *   CSV — optional `key: value` lines, then a header row and data rows:
+ *   CSV — optional `key: value` lines, then a header row and data rows
+ *   (bip-kit's `series Name: Jan=12, Feb=30` lines are read too):
  *     title: Members by year
  *     kind: line
  *     year,Members
