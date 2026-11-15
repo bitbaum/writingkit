@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { applySuggestion, suggestMedia, wordDiff, proseParagraphs } from '@bitbaum/writingkit';
+import { applySuggestion, isRewrite, suggestMedia, wordDiff, proseParagraphs } from '@bitbaum/writingkit';
 
 const fields = { title: 'Old', excerpt: '', body: 'One two three. Four five.' };
 
@@ -38,4 +38,9 @@ test('numbers in a paragraph propose a chart beside it; prose proposes an illust
   assert.equal(body.slice(0, hint.paragraph.end).endsWith('winter.'), true);
   assert.equal(suggestMedia('Only words here.\n\nMore words, since 2019.').kind, 'illustration');
   assert.equal(proseParagraphs('## Head\n\n![a](b)\n\nText').length, 1);
+});
+
+test('a diff where most of the text goes is a rewrite', () => {
+  assert.equal(isRewrite(wordDiff('a b c d', 'a b c e')), false);
+  assert.equal(isRewrite(wordDiff('one two three', 'something else entirely')), true);
 });

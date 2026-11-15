@@ -25,10 +25,10 @@ export function ArticleChart({
   locale?: string;
   height?: number;
 }) {
-  const unit = chart.unit ? ` (${chart.unit})` : "";
+  // chartkit prints the unit on the axis; the caption names and sources it.
   const caption = chart.source
-    ? `${chart.title}${unit}. Source: ${chart.source}`
-    : `${chart.title}${unit}`;
+    ? `${chart.title}. Source: ${chart.source}`
+    : chart.title;
   const kind = drawnKind(chart);
   const drawing =
     kind === "ranking" ? (

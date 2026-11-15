@@ -11,10 +11,10 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { BarChart, ColumnChart, LineChart } from "@bitbaum/chartkit/react";
 import { chartTable, drawnKind, parseChartBlock, } from "../chart.js";
 export function ArticleChart({ chart, locale, height = 220, }) {
-    const unit = chart.unit ? ` (${chart.unit})` : "";
+    // chartkit prints the unit on the axis; the caption names and sources it.
     const caption = chart.source
-        ? `${chart.title}${unit}. Source: ${chart.source}`
-        : `${chart.title}${unit}`;
+        ? `${chart.title}. Source: ${chart.source}`
+        : chart.title;
     const kind = drawnKind(chart);
     const drawing = kind === "ranking" ? (_jsx(BarChart, { rows: (chart.series[0]?.points ?? []).map(([label, value]) => ({
             label,

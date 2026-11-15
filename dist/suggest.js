@@ -78,3 +78,18 @@ export function wordDiff(before, after) {
         push("added", b[j++]);
     return parts;
 }
+/**
+ * Whether a diff is really a rewrite: more than half of the old text goes.
+ * Then strike-through noise helps nobody; show the new text whole.
+ */
+export function isRewrite(parts) {
+    let kept = 0;
+    let removed = 0;
+    for (const p of parts) {
+        if (p.kind === "same")
+            kept += p.text.trim().length;
+        else if (p.kind === "removed")
+            removed += p.text.trim().length;
+    }
+    return removed > kept;
+}

@@ -36,3 +36,8 @@ export declare const DIFF_WORD_LIMIT = 1500;
  * gives `after` exactly, and every part except `added` gives `before`.
  */
 export declare function wordDiff(before: string, after: string): DiffPart[];
+/**
+ * Whether a diff is really a rewrite: more than half of the old text goes.
+ * Then strike-through noise helps nobody; show the new text whole.
+ */
+export declare function isRewrite(parts: readonly DiffPart[]): boolean;

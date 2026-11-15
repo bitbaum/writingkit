@@ -18,8 +18,10 @@ rewriting.
   drawn by `@bitbaum/chartkit` (new optional peer, `^0.8.0`) on the server or
   in the browser. Its own entry, so a product without chartkit keeps working.
 - **Suggestions.** `Suggestion`, `applySuggestion` (refuses when the text it was
-  made from has changed), `wordDiff`; React `SuggestionCard` — what changes,
-  "Use this" / "Keep mine", options as one list of equal rows.
+  made from has changed), `wordDiff`, `isRewrite`; React `SuggestionCard` —
+  what changes (a rewrite of most of the text is shown whole, not struck
+  through), "Use this" / "Keep mine" as two equal cells (Publish stays the one
+  primary action), options as one list of equal rows.
 - **Where media helps.** `proseParagraphs`, `suggestMedia` (a chart beside the
   paragraph with the most figures, else an illustration after the opening),
   `hasChartableNumbers`.

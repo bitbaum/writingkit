@@ -194,6 +194,14 @@
   background: var(--ck-accent-soft);
   border-radius: 2px;
 }
+.wk-replaces {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+.wk-diff ins:only-child,
+.wk-replaces + ins {
+  background: none;
+}
 .wk-diff del {
   color: var(--ck-muted);
   text-decoration: line-through;

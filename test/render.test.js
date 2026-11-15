@@ -69,14 +69,23 @@ test('a suggestion is shown as what changes, with Use this and Keep mine', async
   const { SuggestionCard } = await import('@bitbaum/writingkit/react');
   const html = renderToStaticMarkup(
     createElement(SuggestionCard, {
-      suggestion: { id: '1', field: 'body', label: 'Make it tighter', before: 'a very long line', after: 'a line' },
+      suggestion: { id: '1', field: 'body', label: 'Make it tighter', before: 'the river rose very fast that night', after: 'the river rose fast that night' },
       onAccept: () => {},
       onReject: () => {},
     })
   );
   assert.match(html, /Suggestion: Make it tighter/);
-  assert.match(html, /<del[^>]*>very long <\/del>|<del[^>]*>very <\/del>/);
+  assert.match(html, /<del[^>]*>very <\/del>/);
   assert.match(html, /Use this/);
   assert.match(html, /Keep mine/);
-  assert.equal((html.match(/wk-btn-primary/g) ?? []).length, 1);
+  assert.equal((html.match(/wk-btn-primary/g) ?? []).length, 0); // Publish stays the one primary
+  const rewrite = renderToStaticMarkup(
+    createElement(SuggestionCard, {
+      suggestion: { id: '2', field: 'body', label: 'Draft', before: 'one two three', after: 'something else entirely new' },
+      onAccept: () => {},
+      onReject: () => {},
+    })
+  );
+  assert.match(rewrite, /Replaces your text/);
+  assert.doesNotMatch(rewrite, /<del/);
 });

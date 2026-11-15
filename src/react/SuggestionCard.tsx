@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 
-import { wordDiff, type Suggestion } from "../suggest.js";
+import { isRewrite, wordDiff, type Suggestion } from "../suggest.js";
 
 export interface SuggestionCardLabels {
   heading: (label: string) => string;
   accept: string;
   reject: string;
   pick: string;
+  replaces: string;
   added: string;
   removed: string;
 }
@@ -18,12 +19,15 @@ export const DEFAULT_SUGGESTION_LABELS: SuggestionCardLabels = {
   accept: "Use this",
   reject: "Keep mine",
   pick: "Pick one",
+  replaces: "Replaces your text:",
   added: "added",
   removed: "removed",
 };
 
 /**
- * A proposal from writing help, shown as what changes. Nothing reaches the
+ * A proposal from writing help, shown as what changes (or, when most of the
+ * text changes, as the new text whole). Both buttons are equal cells: the
+ * screen's one primary action stays Publish. Nothing reaches the
  * text until the writer taps "Use this"; "Keep mine" drops it. Options (a few
  * titles) are one list of equal rows, the first chosen. The host applies the
  * choice with `applySuggestion`, which refuses when the text moved on.
@@ -47,7 +51,8 @@ export function SuggestionCard({
     : [suggestion.after];
   const [chosen, setChosen] = useState(0);
   const after = options[chosen] ?? suggestion.after;
-  const insertion = suggestion.before === "";
+  const parts = wordDiff(suggestion.before, after);
+  const whole = suggestion.before === "" || isRewrite(parts);
   return (
     <section className="wk-suggestion" aria-label={labels.heading(suggestion.label)}>
       <h2 className="wk-panel-title">{labels.heading(suggestion.label)}</h2>
@@ -68,10 +73,15 @@ export function SuggestionCard({
         </fieldset>
       ) : (
         <div className="wk-diff">
-          {insertion ? (
-            <ins>{after}</ins>
+          {whole ? (
+            <>
+              {suggestion.before !== "" && (
+                <span className="wk-meta wk-replaces">{labels.replaces} </span>
+              )}
+              <ins>{after}</ins>
+            </>
           ) : (
-            wordDiff(suggestion.before, after).map((part, i) =>
+            parts.map((part, i) =>
               part.kind === "same" ? (
                 <span key={i}>{part.text}</span>
               ) : part.kind === "added" ? (
@@ -90,7 +100,7 @@ export function SuggestionCard({
       <div className="wk-actions-row">
         <button
           type="button"
-          className="wk-btn wk-btn-primary"
+          className="wk-btn"
           disabled={busy}
           onClick={() => onAccept(after)}
         >
