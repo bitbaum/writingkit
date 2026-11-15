@@ -211,10 +211,10 @@ export function PileComposer({
         {urls.length > 0 && (
           <div className="wk-pile-group">
             <p className="wk-meta">{labels.links}</p>
-            <ul className="wk-chips">
+            <ul className="wk-pile-chips">
               {urls.map((u) => (
-                <li key={u} className="wk-chip">
-                  <span className="wk-chip-name">{u.replace(/^https?:\/\/(www\.)?/, "")}</span>
+                <li key={u} className="wk-pile-chip">
+                  <span className="wk-pile-chip-name">{u.replace(/^https?:\/\/(www\.)?/, "")}</span>
                 </li>
               ))}
             </ul>
@@ -222,11 +222,11 @@ export function PileComposer({
           </div>
         )}
         {attachments.length > 0 && (
-          <ul className="wk-chips">
+          <ul className="wk-pile-chips">
             {attachments.map((a) => (
-              <li key={a.id} className="wk-chip">
-                {a.kind === "image" && <img src={a.src} alt="" className="wk-chip-thumb" />}
-                <span className="wk-chip-name">{a.name}</span>
+              <li key={a.id} className="wk-pile-chip">
+                {a.kind === "image" && <img src={a.src} alt="" className="wk-pile-chip-thumb" />}
+                <span className="wk-pile-chip-name">{a.name}</span>
                 <button
                   type="button"
                   className="wk-tool"

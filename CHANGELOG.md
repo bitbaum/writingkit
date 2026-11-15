@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.1 — pile chips no longer collide with whenkit
+
+- `PileComposer`'s chips were `.wk-chip` / `.wk-chips`, the names
+  `@bitbaum/whenkit` already uses (the `wk-` prefix is shared by both
+  packages). Where both stylesheets load, each restyled the other's chips.
+  They are now `.wk-pile-chip`, `.wk-pile-chips`, `.wk-pile-chip-name` and
+  `.wk-pile-chip-thumb`.
+
 ## 0.4.0 — AI-first writing: compose an article from a pile
 
 - **`PileComposer`** (react): throw everything in (typed or spoken thoughts,

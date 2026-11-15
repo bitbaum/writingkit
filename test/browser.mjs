@@ -378,11 +378,11 @@ try {
       mimeType: "image/jpeg",
       buffer: Buffer.from([0xff, 0xd8, 0xff]),
     });
-    await page.waitForSelector(".wk-chip-thumb");
+    await page.waitForSelector(".wk-pile-chip-thumb");
     const m = await page.evaluate(() => ({
       overflow: document.documentElement.scrollWidth - window.innerWidth,
       mics: document.querySelectorAll(".wk-pile .ck-mic").length,
-      chips: document.querySelectorAll(".wk-chip").length,
+      chips: document.querySelectorAll(".wk-pile-chip").length,
       primaries: document.querySelectorAll(".wk-btn-primary").length,
       small: [...document.querySelectorAll(".wk-pile .wk-tool, .wk-pile .wk-btn, .wk-pile .ck-icon-btn")]
         .map((e) => e.getBoundingClientRect())
