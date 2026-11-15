@@ -158,6 +158,13 @@ try {
       (await body.inputValue()).includes("**bold**"),
       "format: bold wraps a placeholder",
     );
+    // Bold selects its placeholder a frame later, so the writer can type over
+    // it. Wait for that selection: filling before it lands let the late
+    // selection turn the fill into "replace the word bold" (1 run in 3).
+    await page.waitForFunction(() => {
+      const el = document.querySelector("textarea.ck-field-input");
+      return el.value.slice(el.selectionStart, el.selectionEnd) === "bold";
+    });
 
     await body.fill("Original text that is long enough.");
     await page
