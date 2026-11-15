@@ -7,6 +7,10 @@
   packages). Where both stylesheets load, each restyled the other's chips.
   They are now `.wk-pile-chip`, `.wk-pile-chips`, `.wk-pile-chip-name` and
   `.wk-pile-chip-thumb`.
+- Help text, deleted words in a suggestion and chart notes were drawn in
+  `--ck-muted`, chatkit's colour for dots and hairlines (OrangeCat maps it to a
+  72%-lightness grey, about 2:1 on white). Words use `--ck-fg-3`, the tertiary
+  text colour (4.5:1).
 
 ## 0.4.0 — AI-first writing: compose an article from a pile
 
