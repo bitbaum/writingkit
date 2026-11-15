@@ -45,3 +45,38 @@ test('extra actions and context are slotted, not rebuilt', () => {
   assert.match(html, /In response to X/);
   assert.match(html, /href="\/cancel"/);
 });
+
+test('a chart block draws through chartkit on the server, with title and source', async () => {
+  const { ArticleChartBlock } = await import('@bitbaum/writingkit/react/chart');
+  const html = renderToStaticMarkup(
+    createElement(ArticleChartBlock, {
+      source: 'title: Boxes sold\nsource: Our ledger\nyear,Boxes\n2024,120\n2025,340',
+    })
+  );
+  assert.match(html, /class="wk-chart"/);
+  assert.match(html, /ck-chart-columns/);
+  assert.match(html, /<figcaption class="ck-chart-caption">Boxes sold. Source: Our ledger/);
+  assert.match(html, /<table class="ck-chart-table"/);
+  assert.equal((html.match(/Boxes sold/g) ?? []).length, 2); // caption + table caption, once each
+  assert.equal(renderToStaticMarkup(createElement(ArticleChartBlock, { source: 'nope' })), '');
+  assert.match(
+    renderToStaticMarkup(createElement(ArticleChartBlock, { source: 'nope', showProblem: true })),
+    /cannot be drawn yet/
+  );
+});
+
+test('a suggestion is shown as what changes, with Use this and Keep mine', async () => {
+  const { SuggestionCard } = await import('@bitbaum/writingkit/react');
+  const html = renderToStaticMarkup(
+    createElement(SuggestionCard, {
+      suggestion: { id: '1', field: 'body', label: 'Make it tighter', before: 'a very long line', after: 'a line' },
+      onAccept: () => {},
+      onReject: () => {},
+    })
+  );
+  assert.match(html, /Suggestion: Make it tighter/);
+  assert.match(html, /<del[^>]*>very long <\/del>|<del[^>]*>very <\/del>/);
+  assert.match(html, /Use this/);
+  assert.match(html, /Keep mine/);
+  assert.equal((html.match(/wk-btn-primary/g) ?? []).length, 1);
+});
