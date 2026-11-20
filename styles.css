@@ -33,7 +33,7 @@
 }
 .wk-meta {
   margin: 0;
-  color: var(--ck-muted);
+  color: var(--ck-fg-3);
   font-size: 0.875rem;
   line-height: 1.5;
 }
@@ -203,7 +203,7 @@
   background: none;
 }
 .wk-diff del {
-  color: var(--ck-muted);
+  color: var(--ck-fg-3);
   text-decoration: line-through;
 }
 .wk-options {
@@ -237,7 +237,7 @@
   padding: 0.75rem;
   border: 1px dashed var(--ck-line);
   border-radius: var(--ck-radius, 0.5rem);
-  color: var(--ck-muted);
+  color: var(--ck-fg-3);
   font-size: 0.875rem;
 }
 
@@ -247,7 +247,7 @@
   gap: 0.375rem;
   min-width: 0;
 }
-.wk-chips {
+.wk-pile-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -256,7 +256,7 @@
   list-style: none;
   min-width: 0;
 }
-.wk-chip {
+.wk-pile-chip {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -268,27 +268,27 @@
   background: var(--ck-bg, transparent);
   font-size: 0.875rem;
 }
-.wk-chip-name {
+.wk-pile-chip-name {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   min-width: 0;
 }
-.wk-chip:not(:has(button)) {
+.wk-pile-chip:not(:has(button)) {
   padding-right: 0.75rem;
 }
-.wk-chip-thumb {
+.wk-pile-chip-thumb {
   width: 2rem;
   height: 2rem;
   object-fit: cover;
   border-radius: calc(var(--ck-radius) / 2);
 }
-.wk-chip .wk-tool {
+.wk-pile-chip .wk-tool {
   min-width: 2.75rem;
   min-height: 2.75rem;
   border: 0;
   background: transparent;
 }
-.wk-chip:has(button) {
+.wk-pile-chip:has(button) {
   min-height: calc(2.75rem + 2px);
 }

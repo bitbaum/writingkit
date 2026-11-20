@@ -158,6 +158,13 @@ try {
       (await body.inputValue()).includes("**bold**"),
       "format: bold wraps a placeholder",
     );
+    // Bold selects its placeholder a frame later, so the writer can type over
+    // it. Wait for that selection: filling before it lands let the late
+    // selection turn the fill into "replace the word bold" (1 run in 3).
+    await page.waitForFunction(() => {
+      const el = document.querySelector("textarea.ck-field-input");
+      return el.value.slice(el.selectionStart, el.selectionEnd) === "bold";
+    });
 
     await body.fill("Original text that is long enough.");
     await page
@@ -378,11 +385,11 @@ try {
       mimeType: "image/jpeg",
       buffer: Buffer.from([0xff, 0xd8, 0xff]),
     });
-    await page.waitForSelector(".wk-chip-thumb");
+    await page.waitForSelector(".wk-pile-chip-thumb");
     const m = await page.evaluate(() => ({
       overflow: document.documentElement.scrollWidth - window.innerWidth,
       mics: document.querySelectorAll(".wk-pile .ck-mic").length,
-      chips: document.querySelectorAll(".wk-chip").length,
+      chips: document.querySelectorAll(".wk-pile-chip").length,
       primaries: document.querySelectorAll(".wk-btn-primary").length,
       small: [...document.querySelectorAll(".wk-pile .wk-tool, .wk-pile .wk-btn, .wk-pile .ck-icon-btn")]
         .map((e) => e.getBoundingClientRect())
